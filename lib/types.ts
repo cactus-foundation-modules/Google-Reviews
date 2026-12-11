@@ -50,8 +50,45 @@ export interface AdminReview extends PublicReview {
   lastSeenAt: string
 }
 
+/**
+ * Where reviews come from.
+ * - places: Google Maps, through an API key. Anyone's business, five reviews, Google's pick.
+ * - owner: the owner's own Business Profile, through a Google sign-in. Every review, newest first.
+ */
+export type ReviewSource = 'places' | 'owner'
+
+export function normaliseSource(value: unknown): ReviewSource {
+  return value === 'owner' ? 'owner' : 'places'
+}
+
+/** A Business Profile listing the signed-in owner can manage. */
+export interface OwnerLocation {
+  /** "accounts/<id>/locations/<id>" - what the reviews call needs. */
+  name: string
+  title: string
+  /** Town and postcode, for telling two branches apart. Empty when the listing hides its address. */
+  address: string
+  /** The same listing's Google Maps place ID, or null when Google has not linked one. */
+  placeId: string | null
+  mapsUrl: string | null
+}
+
+/** The owner sign-in, as the settings tab sees it. No secret or token ever leaves the server. */
+export interface OwnerConnection {
+  clientId: string
+  hasClientSecret: boolean
+  connected: boolean
+  accountEmail: string | null
+  locationName: string | null
+  locationTitle: string | null
+  /** The full URL to paste into the OAuth client as an authorised redirect URI, or null when the site address is not set. */
+  redirectUri: string | null
+}
+
 /** The settings tab's view of the module. The API key itself never leaves the server. */
 export interface AdminSettings {
+  source: ReviewSource
+  owner: OwnerConnection
   hasApiKey: boolean
   placeId: string
   minRating: number

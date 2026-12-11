@@ -25,6 +25,11 @@ const Body = z.object({
   minRating: z.number().int().min(1).max(5).optional(),
   requireText: z.boolean().optional(),
   keepHistory: z.boolean().optional(),
+  source: z.enum(['places', 'owner']).optional(),
+  // A Google OAuth client ID is about 75 characters, a secret about 35.
+  oauthClientId: z.string().max(300).optional(),
+  oauthClientSecret: z.string().max(300).optional(),
+  disconnectOwner: z.boolean().optional(),
 })
 
 export async function PATCH(request: NextRequest) {

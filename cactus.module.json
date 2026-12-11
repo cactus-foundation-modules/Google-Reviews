@@ -1,8 +1,8 @@
 {
   "name": "google-reviews",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "tablePrefix": "grv_",
-  "description": "Brings your Google reviews onto your own site. Finds your business on Google, pulls its reviews in by itself every day, hides anything under the star rating you choose, and shows them however you like - a carousel that slides along on its own, a grid, a list, a wall of quotes or a simple rating badge.",
+  "description": "Brings your Google reviews onto your own site. Finds your business on Google, pulls its reviews in by itself every day - five through Google Maps, or every one, newest first, if you sign in as the owner of your Business Profile - hides anything under the star rating you choose, and shows them however you like - a carousel that slides along on its own, a grid, a list, a wall of quotes or a simple rating badge.",
   "requiresCoreVersion": "0.5.1946",
   "permissions": [
     "googlereviews.manage"
